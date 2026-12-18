@@ -13,7 +13,7 @@ pull() {
 
 push() {
   set -x;
-  branch=master;
+  branch=main;
   if [[ ! -z "$1" ]]; then
     branch=$1;
   fi
@@ -53,9 +53,34 @@ runsocksproxy() {
 
 backupnow() {
   set -x
-  rsync -avP --delete-after /Users/rohit/Documents/ ghost:/cephfs/rohit/Documents/
+  rsync -avP --delete-after /Users/rohit/Documents/ rohit@cloudpi:/backup/rohit/backup/Documents/
   set +x
 }
+
+showbackupdiff() {
+  set -x
+  rsync -HPrl --itemize-changes --delete-after --dry-run /Users/rohit/Documents/ rohit@cloudpi:/backup/rohit/backup/Documents/
+  set +x
+}
+
+### AI
+
+localclaude() {
+  export ANTHROPIC_AUTH_TOKEN=ollama
+  export ANTHROPIC_BASE_URL=http://localhost:11434
+  export CLAUDE_CODE_DISABLE_NON_ESSENTIAL_TRAFFIC=1
+  #claude --model glm-4.7-flash:latest
+  claude --model gpt-oss:20b
+  #claude --model qwen3-coder:30b
+}
+
+localaichat() {
+  pyenv shell 3.11
+  echo "Launching open-webui on port 8080"
+  open-webui serve
+}
+
+### Misc
 
 encrypt() {
   # $1 is filename
@@ -88,13 +113,17 @@ export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
 # Local apps
-export PATH=$HOME/bin:$HOME/bin/maven/bin:/usr/local/mysql/bin:$HOME/Library/Python/3.9/bin:$PATH
+export PATH=$HOME/bin:$HOME/bin/maven/bin:/usr/local/mysql/bin:$HOME/Library/Python/3.9/bin:/opt/homebrew/opt/mysql@8.0/bin:/opt/homebrew/opt/rustup/bin:/Users/rohit/.cargo/bin/:$PATH
 
 # osx node pkg compile opts
-export LDFLAGS="-L/opt/homebrew/opt/node@16/lib"
-export CPPFLAGS="-I/opt/homebrew/opt/node@16/include"
-export PATH="/opt/homebrew/opt/node@18/bin:$PATH"
-export NODE_OPTIONS=--openssl-legacy-provider
+export LDFLAGS="-L/opt/homebrew/opt/node@24/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/node@24/include"
+export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+#export NODE_OPTIONS=--openssl-legacy-provider
+
+#export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+#export LDFLAGS="-L/opt/homebrew/opt/node@22/lib"
+#export CPPFLAGS="-I/opt/homebrew/opt/node@22/include"
 
 # mbx
 export PATH="/export/monkeybox:$PATH"
@@ -114,11 +143,13 @@ export PATH="$HOME/.jenv/bin:$PATH"
 eval "$(jenv init -)"
 
 # Pyenv
-export PATH="/opt/homebrew/opt/python@3.10/bin:$PATH"
+#export PATH="/opt/homebrew/opt/python@3.10/bin:$PATH"
 #export PATH="$PATH:/Users/rohit/.pyenv/versions/2.7.18/bin"
 #export PATH="$HOME/.pyenv/bin:$PATH"
-#eval "$(pyenv init -)"
+eval "$(pyenv init -)"
 #eval "$(pyenv virtualenv-init -)"
+#pyenv shell 3.11
+pyenv shell 3.10
 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@11 #17
 #export PATH="/opt/homebrew/opt/openjdk@11/bin:/opt/homebrew/opt/python@3.8/libexec/bin:$PATH"
@@ -129,9 +160,17 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@11 #17
 export QT_AUTO_SCREEN_SCALE_FACTOR=1
 
 # GPG setup for SSH auth
-gpg --card-status 2>/dev/null > /dev/null || true
-export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
-gpgconf --launch gpg-agent
-gpg-connect-agent /bye
-export GPG_TTY=$(tty)
+#gpg --card-status 2>/dev/null > /dev/null || true
+#export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+#gpgconf --launch gpg-agent
+#gpg-connect-agent /bye
+#export GPG_TTY=$(tty)
+#ssh-add ~/.ssh/id_rsa.cloud
 
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_rsa.cloud
+
+source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
+source /opt/homebrew/opt/chruby/share/chruby/auto.sh
+chruby ruby-3.4.1
+export PATH="$HOME/.local/bin:$PATH"

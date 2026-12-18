@@ -1,7 +1,7 @@
 " Load plugins with pathogen
-call pathogen#infect()
-call pathogen#helptags()
-call pathogen#runtime_append_all_bundles()
+"call pathogen#infect()
+"call pathogen#helptags()
+"call pathogen#runtime_append_all_bundles()
 filetype plugin indent on
 
 set noswapfile
@@ -27,12 +27,12 @@ set cursorline
 " Basic settings, normally set by default
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 set nocompatible
-if has("autocmd")
+"if has("autocmd")
 " Turn off, then on to make sure we load ftdetect plugins in
 " pathogen-added paths
-    filetype off
-    filetype plugin indent on
-endif
+"    filetype off
+"    filetype plugin indent on
+"endif
 behave xterm
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -102,7 +102,7 @@ set background=dark
 let g:solarized_termcolors=16
 let g:solarized_visibility = "high"
 let g:solarized_contrast = "high"
-colorscheme zenburn
+"colorscheme zenburn
 "colorscheme evening         " Color scheme
 "hi! link Folded Delimiter    " Override folding colors - they suck
 

@@ -35,8 +35,40 @@ if [[ `uname` == 'Linux' ]]; then
   eval `dircolors ~/.dircolors`
 fi
 
-source ~/.aliasrc
-
 unsetopt correct_all
 
 export TERM="xterm-256color"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/rohit/.cache/lm-studio/bin"
+export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+
+# Added by Antigravity
+export PATH="/Users/rohit/.antigravity/antigravity/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/rohit/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# bun completions
+[ -s "/Users/rohit/.bun/_bun" ] && source "/Users/rohit/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+source ~/.aliasrc
+
+#alias dsnap=/Applications/DeltaSnap.app/Contents/MacOS/dsnap
+#alias vz=/Applications/MacVisor.app/Contents/Helpers/vz
+
+alias claude-mem='/Users/rohit/.bun/bin/bun "/Users/rohit/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
+
+# Added by Antigravity CLI installer
+export PATH="/Users/rohit/.local/bin:$PATH"
+
+eval "$(macvisor completion bash)"
